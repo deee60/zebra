@@ -31,6 +31,12 @@ TEASER_TAG = "ZEBRA_EXPIRED_TEASER"
 TEASER = "<!-- ZEBRA_EXPIRED_TEASER v6 -->"   # 맛보기 표식. 모양을 바꾸면 v 숫자를 올리고 금고 사본으로 다시 만든다
 NOINDEX = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">'
 INDEX = '<meta name="robots" content="index, follow">'
+# 만료 지면의 출구 (2026-11-30): 최신 발행물이 만료되면 그 지면만 큐레이터 데스크로, 나머지 만료 지면은 최근 발행물로
+EXIT_LATEST = '<a href="/latest/">최근 발행물 보기</a>'
+EXIT_CURATOR = '<a href="/curator/analog/">큐레이터 데스크</a>'
+
+def fix_exit(h, is_latest):
+    return h.replace(EXIT_LATEST, EXIT_CURATOR) if is_latest else h.replace(EXIT_CURATOR, EXIT_LATEST)
 DEFAULT_MOVED = """
     <div class="spacer"></div>
     <div class="moved">
@@ -192,6 +198,7 @@ def main():
     now = datetime.now(KST)
     items = json.load(open("_data/issue.json", encoding="utf-8"))
     log, teasers = [], []
+    latest = max(items, key=lambda e: e.get("published", "")).get("slug") if items else None
     # 금고(비공개 zebra-vault)가 보관한 전문의 지문 목록. 금고 작업이 3시간마다 사이트 어드민에 알린다.
     try:
         held = json.load(urllib.request.urlopen(urllib.request.Request(VAULT_HELD, headers={"user-agent": "zebra-bot"}), timeout=20)).get("held") or {}
@@ -222,6 +229,11 @@ def main():
         if not is_original:
             if TEASER_TAG in cur:
                 teasers.append(e)
+            fixed = fix_exit(cur, slug == latest)
+            if fixed != cur:
+                with open(page, "w", encoding="utf-8") as fh:
+                    fh.write(fixed)
+                log.append(f"{slug} exit")
             continue
 
         # 1) 금고에 이 판의 전문이 들어갔는지 확인 — 같은 지문일 때만 맛보기로 바꾼다
@@ -237,6 +249,7 @@ def main():
             kind = "teaser"; teasers.append(e)
             out = add_jsonld(out, SITE + "/issue/" + slug + "/", e)[0]   # 원본에서 이미 넘어왔으면 그대로
             out = add_share(out)[0]
+        out = fix_exit(out, slug == latest)
         with open(page, "w", encoding="utf-8") as fh:
             fh.write(out)
         log.append(f"{slug} {kind}")
