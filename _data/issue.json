@@ -530,5 +530,19 @@
     "expires": "2026-11-29T23:59:59+09:00",
     "layout": "lay-canon",
     "bg": "#E3E0DA"
+  },
+  {
+    "slug": "vol47",
+    "kind": "music",
+    "series": "지브라 베타 Vol.47",
+    "title": "Where Is My Husband!",
+    "romaji": "",
+    "artist": "RAYE",
+    "path": "issue/vol47/",
+    "cover": "issue/vol47/vol47.jpg",
+    "published": "2026-12-01",
+    "expires": "2026-12-04T23:59:59+09:00",
+    "layout": "lay-b",
+    "bg": "#CDD0DF"
   }
 ]
