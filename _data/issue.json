@@ -544,5 +544,19 @@
     "expires": "2026-12-04T23:59:59+09:00",
     "layout": "lay-b",
     "bg": "#CDD0DF"
+  },
+  {
+    "slug": "gayo06",
+    "kind": "music",
+    "series": "대한민국 대중음악 클래식 100",
+    "title": "황진이",
+    "romaji": "",
+    "artist": "조용필",
+    "path": "issue/gayo06/",
+    "cover": "issue/gayo06/gayo06.jpg",
+    "published": "2026-12-04",
+    "expires": "2026-12-07T23:59:59+09:00",
+    "layout": "lay-canon",
+    "bg": "#D9DCDE"
   }
 ]
