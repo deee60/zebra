@@ -558,5 +558,19 @@
     "expires": "2026-12-07T23:59:59+09:00",
     "layout": "lay-canon",
     "bg": "#D9DCDE"
+  },
+  {
+    "slug": "christmas2601",
+    "kind": "music",
+    "series": "크리스마스 스페셜 01.",
+    "title": "Have Yourself a Merry Little Christmas",
+    "romaji": "",
+    "artist": "Mats Bergström",
+    "path": "issue/christmas2601/",
+    "cover": "issue/christmas2601/christmas2601.jpg",
+    "published": "2026-12-08",
+    "expires": "2026-12-11T23:59:59+09:00",
+    "layout": "lay-night",
+    "bg": "#1c1b18"
   }
 ]
