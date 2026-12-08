@@ -47,14 +47,14 @@ if (/KAKAOTALK/i.test(navigator.userAgent)) {
   body{ background:var(--night); color:var(--body); font-family:"Noto Serif KR", serif; }
   a{ color:inherit; }
   :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .sheet{ max-width:620px; margin:0 auto; padding:40px 20px 72px; display:flex; flex-direction:column; min-height:100dvh;
+  .sheet{ max-width:620px; margin:0 auto; padding:40px 30px 72px; display:flex; flex-direction:column; min-height:100dvh;
           animation:settle 1.6s ease both; }
   @keyframes settle{ from{opacity:0;} to{opacity:1;} }
 
   .notice{ text-align:center; font-size:11px; letter-spacing:.13em; line-height:1.95; color:var(--faint); word-break:keep-all; margin-bottom:24px; }
 
   /* 사진 — 휴대폰에서는 화면 끝까지 */
-  .photo{ position:relative; margin:0 -20px; }
+  .photo{ position:relative; margin:0 -30px; }
   .photo img{ display:block; width:100%; height:auto; }
   .photo::after{ content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(to bottom, rgba(28,27,24,.5) 0%, rgba(28,27,24,0) 18%, rgba(28,27,24,0) 66%, rgba(28,27,24,.78) 90%, var(--night) 100%); }
@@ -152,7 +152,7 @@ a,button,iframe,input,textarea{ -webkit-user-select:auto; user-select:auto; }
       <img src="christmas2601.jpg" width="1100" height="1559" alt="비에 젖은 밤거리, 크리스마스 불빛이 젖은 바닥에 번져 있다">
       <figcaption class="poem">
         <p class="en">Into each life some rain must fall</p>
-        <p class="ko">누구의 삶에나 비는 내리는 법</p>
+        <p class="ko">어느 삶에나 비는 내리는 법</p>
         <p class="by">— Longfellow, <i>The Rainy Day</i>, 1842</p>
       </figcaption>
     </figure>
