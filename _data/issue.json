@@ -572,5 +572,19 @@
     "expires": "2026-12-11T23:59:59+09:00",
     "layout": "lay-night",
     "bg": "#1c1b18"
+  },
+  {
+    "slug": "christmas2602",
+    "kind": "music",
+    "series": "크리스마스 스페셜 02.",
+    "title": "오소서, 이방인들의 구세주여",
+    "romaji": "Nun komm, der Heiden Heiland",
+    "artist": "Víkingur Ólafsson",
+    "path": "issue/christmas2602/",
+    "cover": "issue/christmas2602/christmas2602.jpg",
+    "published": "2026-12-09",
+    "expires": "2026-12-31T23:59:59+09:00",
+    "layout": "lay-night",
+    "bg": "#1c1b18"
   }
 ]
