@@ -291,7 +291,43 @@ if (isExpired && !isArchive) {
   var leaves=[].slice.call(document.querySelectorAll('.leaf'));
   var tabs=document.getElementById('tabs'), row=document.getElementById('tabrow');
   if(!leaves.length){ if(tabs){ tabs.hidden=true; } return; }
-  function stop(l){ l.querySelector('.frame').innerHTML=''; l.querySelector('.film').classList.remove('on'); [].forEach.call(l.querySelectorAll('[data-play]'),function(x){ x.classList.remove('on'); }); }
+  /* 이어 듣기: 한 곡이 끝나면 같은 장의 다음 곡으로, 장의 마지막 곡이 끝나면 다음 장의 첫 곡으로 넘어간다 */
+  var P=null, curLeaf=null, curBtn=null;
+  (function(){ var t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; t.async=true; document.head.appendChild(t); })();
+  function ifr(){ try{ return P&&P.getIframe?P.getIframe():null; }catch(e){ return null; } }
+  function kill(){ try{ if(P&&P.destroy){ P.destroy(); } }catch(e){} P=null; }
+  function mark(l,btn){ l.querySelector('.film').classList.add('on'); [].forEach.call(l.querySelectorAll('[data-play]'),function(x){ x.classList.toggle('on',x===btn); }); }
+  function play(l,btn){
+    var f=l.querySelector('.frame'), ID=btn.dataset.play, el=ifr();
+    curLeaf=l; curBtn=btn;
+    if(!(window.YT&&YT.Player)){
+      /* 유튜브 연결 코드가 안 실리면 예전처럼 한 곡만 튼다 */
+      kill(); f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1" title="'+l.dataset.title+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>'; mark(l,btn); return;
+    }
+    if(el&&el.parentNode!==f){
+      /* 다른 장으로 넘어갈 때: 재생기를 그대로 옮긴다(옮길 수 없는 브라우저는 새로 만든다) */
+      var moved=false;
+      if(f.moveBefore){ try{ f.innerHTML=''; f.moveBefore(el,null); moved=true; }catch(e){ moved=false; } }
+      if(!moved){ kill(); el=null; }
+    }
+    if(el&&P&&P.loadVideoById){ P.loadVideoById(ID); mark(l,btn); return; }
+    kill(); f.innerHTML='<div></div>';
+    P=new YT.Player(f.firstChild,{ host:'https://www.youtube-nocookie.com', videoId:ID,
+      playerVars:{ autoplay:1, playsinline:1, rel:0 },
+      events:{ onReady:function(e){ try{ e.target.getIframe().title=l.dataset.title; }catch(_){} e.target.playVideo(); },
+               onStateChange:function(e){ if(e.data===0){ next(); } } } });
+    mark(l,btn);
+  }
+  function next(){
+    if(!curLeaf||!curBtn){ return; }
+    var bs=[].slice.call(curLeaf.querySelectorAll('[data-play]')), i=bs.indexOf(curBtn);
+    if(i>-1&&i<bs.length-1){ play(curLeaf,bs[i+1]); return; }
+    if(leaves.length<2){ return; }
+    var nl=leaves[(leaves.indexOf(curLeaf)+1)%leaves.length], nb=nl.querySelector('[data-play]');
+    if(!nb){ return; }
+    play(nl,nb); show(nl.dataset.no,true);
+  }
+  function stop(l){ var el=ifr(); if(el&&l.contains(el)){ kill(); } if(curLeaf===l){ curLeaf=null; curBtn=null; } l.querySelector('.frame').innerHTML=''; l.querySelector('.film').classList.remove('on'); [].forEach.call(l.querySelectorAll('[data-play]'),function(x){ x.classList.remove('on'); }); }
   function show(no,push){
     var hit=leaves.filter(function(l){return l.dataset.no===no;})[0]||leaves[0];
     leaves.forEach(function(l){ if(l!==hit){ stop(l); } l.hidden=(l!==hit); });
@@ -303,7 +339,7 @@ if (isExpired && !isArchive) {
     a.innerHTML='<b>'+l.dataset.no+'.</b>'; a.setAttribute('aria-label','크리스마스 스페셜 '+l.dataset.no);
     a.addEventListener('click',function(e){ e.preventDefault(); show(l.dataset.no,true); });
     row.appendChild(a);
-    [].forEach.call(l.querySelectorAll('[data-play]'),function(btn){ btn.addEventListener('click',function(){ var f=l.querySelector('.frame'), ID=btn.dataset.play; f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1" title="'+l.dataset.title+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>'; l.querySelector('.film').classList.add('on'); [].forEach.call(l.querySelectorAll('[data-play]'),function(x){ x.classList.toggle('on',x===btn); }); }); });
+    [].forEach.call(l.querySelectorAll('[data-play]'),function(btn){ btn.addEventListener('click',function(){ play(l,btn); }); });
   });
   if(leaves.length<2){ tabs.hidden=true; document.body.classList.add('single'); }
   show((location.hash||'').replace('#',''),false);
