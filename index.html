@@ -324,8 +324,11 @@
 
 
     <div class="latest">
-      <a class="recent latest-link" href="issue/christmas2601/">최근 발행물 보기</a><span class="sep" aria-hidden="true">·</span><a class="pick" href="curator/analog/">큐레이터 데스크</a>
+      <a class="recent latest-link" href="issue/christmas2602/">최근 발행물 보기</a><span class="sep" aria-hidden="true">·</span><a class="pick" href="curator/analog/">큐레이터 데스크</a>
     </div>
+    <!-- 스페셜 자리 — 스페셜이 도는 동안만 보인다. 크리스마스 스페셜은 2026-12-31 까지 -->
+    <div class="latest special" id="special-xmas" style="margin-top:12px"><a class="pick" href="issue/christmas2602/" style="color:#3f5e4a">크리스마스 스페셜</a></div>
+    <script>if (Date.now() > new Date("2026-12-31T23:59:59+09:00").getTime()) { var sx = document.getElementById("special-xmas"); if (sx) sx.remove(); }</script>
     </div>
 
     <div class="divider" aria-hidden="true"></div>
