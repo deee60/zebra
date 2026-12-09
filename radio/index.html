@@ -105,6 +105,10 @@
   .row .side.l{margin-right:10px}.row .side.r{margin-left:10px}
   .playing .screen,.playing .info{opacity:1;pointer-events:auto}
 
+  /* 다른 판으로 가는 한 줄: 자켓 아래, 재생 중에는 감춘다 */
+  .other{align-self:center;margin-top:26px;min-height:36px;padding:0 14px;font-size:13px;letter-spacing:.08em;color:rgba(43,42,38,.6)}
+  .other:hover{color:var(--ink)}
+  .other i{font-style:normal;margin-left:.3em;font-size:15px;opacity:.6}
   footer{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
   .home{min-height:32px;display:flex;align-items:center;font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.14em;color:var(--soft);text-decoration:none;transition:color .25s}
   .home:hover{color:var(--gold)}
@@ -185,6 +189,8 @@
     </div>
   </div>
 
+  <button type="button" class="btn other" id="otherLp" style="display:none"></button>
+
   <footer>
     <a class="home" href="/#home">HOME</a>
     <span class="colophon">zebra beta movement 2.</span>
@@ -229,9 +235,11 @@
 </script>
 <script>
 (function(){
-  /* ── 면 데이터 ─────────────────────────────── */
+  /* ── 면 데이터 ───────────────────────────────
+     판(엘피)마다 lp 이름을 준다. 같은 lp 끼리 한 장이 되어 Side A, B… 로 뒤집고,
+     다른 판은 자켓 아래 한 줄('건조주의보 ›')로 넘어간다. */
   var SIDES = [
-    { name:'발라디즘 · 겨울', corner:'', theme:'wine', songs:[
+    { name:'발라디즘 · 겨울', lp:'ballad', corner:'', theme:'wine', songs:[
       { title:'나의 겨울 여행', artist:'스텔라장', yt:'PPS0mI6BOU4' },
       { title:'Melody', artist:'안전지대', yt:'3eqPoV1lJa4' },
       { title:'1994년 어느 늦은 밤', artist:'장혜진', yt:'LZEggT36REM' },
@@ -247,7 +255,7 @@
       { title:'Chocolate', artist:'안전지대', yt:'5LGjnCpUG30' }
     ]},
     /* 계절 시리즈 판: from~until 동안만 걸린다(한국 날짜). 순서는 형님이 짠 순서. 곡 제목을 누르면 그 곡의 지면으로 */
-    { name:'건조주의보', corner:'', theme:'sand', from:'2026-11-30', until:'2027-02-28', songs:[
+    { name:'건조주의보', lp:'dry', corner:'', theme:'sand', from:'2026-11-30', until:'2027-02-28', songs:[
       { title:'홍제천의 그믐달', artist:'고상지', yt:'4UMkTMJrvf8', href:'/issue/dryadvisory08/' },
       { title:'어떤 사람 A', artist:'윤상', yt:'fB82JLvg0B4', href:'/issue/dryadvisory10/' },
       { title:'긴 꿈', artist:'새소년', yt:'tzL4A8hyXc8', href:'/issue/dryadvisory03/' },
@@ -258,7 +266,7 @@
       { title:'U & I (With Crush & 빈지노)', artist:'토이', yt:'2YKFLgQY12o', href:'/issue/dryadvisory06/' },
       { title:'방랑자 (Feat. 최백호)', artist:'박주원', yt:'6mPIKrNQojo', href:'/issue/dryadvisory07/' }
     ]},
-    { name:'모두의 큐레이션', corner:'', theme:'grey', auto:true, songs:[
+    { name:'모두의 큐레이션', lp:'ballad', corner:'', theme:'grey', auto:true, songs:[
       { title:'백야', artist:'짙은', by:'앙', yt:'pyYsTmGJEWY' },
       { title:'You Must Believe in Spring', artist:'Bill Evans', by:'박준규', yt:'koSoQRfG3wI' },
       { title:'황금가면', artist:'김동률', by:'캔디', yt:'nbueu_IoIH4' },
@@ -269,7 +277,15 @@
   /* 걸 기간이 정해진 판은 그 기간에만. 면 글자(A, B, C…)는 걸린 순서대로 붙인다 */
   var today = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10);
   SIDES = SIDES.filter(function(sd){ return (!sd.from || today >= sd.from) && (!sd.until || today <= sd.until); });
-  SIDES.forEach(function(sd, i){ sd.side = 'ABCDEFGH'.charAt(i); });
+  var LPS = [];
+  SIDES.forEach(function(sd){ if (LPS.indexOf(sd.lp) < 0) LPS.push(sd.lp); });
+  SIDES.forEach(function(sd, i){ sd.side = 'ABCDEFGH'.charAt(lpSides(i).indexOf(i)); });
+  /* 같은 판에 든 면들의 번호 */
+  function lpSides(i){ var out = []; SIDES.forEach(function(sd, k){ if (sd.lp === SIDES[i].lp) out.push(k); }); return out; }
+  /* 같은 판 안에서 d 만큼 옆 면 */
+  function sib(i, d){ var l = lpSides(i); return l[(l.indexOf(i) + d + l.length) % l.length]; }
+  /* 다음 판의 첫 면 */
+  function nextLp(i){ var name = LPS[(LPS.indexOf(SIDES[i].lp) + 1) % LPS.length]; for (var k = 0; k < SIDES.length; k++) if (SIDES[k].lp === name) return k; return i; }
   var autoIdx = -1; SIDES.forEach(function(sd, i){ if (sd.auto) autoIdx = i; });
   /* 모두의 큐레이션에 발행되면 그 면에 저절로 올라간다 (사이트 안에서만 동작) */
   try {
@@ -360,13 +376,20 @@
     $('labelLetter').textContent = sd.side;
     $('sideLabel').textContent = 'Side '+sd.side;
     sleeve.setAttribute('data-theme', sd.theme || '');
-    var o = SIDES[(st.s+1)%SIDES.length];
+    var inLp = lpSides(st.s).length;
+    var o = SIDES[sib(st.s, 1)];
     $('flipBtn').textContent = 'Side '+o.side; $('flipBtn').setAttribute('aria-label', o.side+'면 '+o.name+'으로 바꾸기');
+    $('flipBtn').style.visibility = inLp > 1 ? '' : 'hidden';
     corner.textContent = sd.corner;
     $('playBtn').setAttribute('aria-label', sd.name+' 재생');
-    var n = SIDES[(st.s+1)%SIDES.length], p = SIDES[(st.s-1+SIDES.length)%SIDES.length];
+    var n = SIDES[sib(st.s, 1)], p = SIDES[sib(st.s, -1)];
     $('nextSide').textContent = 'Side '+n.side+' →'; $('nextSide').setAttribute('aria-label','다음 면, '+n.side+'면 '+n.name);
-    $('prevSide').textContent = '← Side '+p.side; $('prevSide').style.visibility = SIDES.length > 2 ? '' : 'hidden'; $('prevSide').setAttribute('aria-label','이전 면, '+p.side+'면 '+p.name);
+    $('nextSide').style.visibility = inLp > 1 ? '' : 'hidden';
+    $('prevSide').textContent = '← Side '+p.side; $('prevSide').style.visibility = inLp > 2 ? '' : 'hidden'; $('prevSide').setAttribute('aria-label','이전 면, '+p.side+'면 '+p.name);
+    var ol = $('otherLp'), on = SIDES[nextLp(st.s)];
+    ol.innerHTML = ''; ol.appendChild(document.createTextNode(on.name)); var ch = document.createElement('i'); ch.setAttribute('aria-hidden','true'); ch.textContent = '›'; ol.appendChild(ch);
+    ol.setAttribute('aria-label', '다른 판, '+on.name);
+    ol.style.display = (LPS.length > 1 && !st.started) ? '' : 'none';
     renderSides(); renderInfo();
   }
 
@@ -467,13 +490,19 @@
   }
   function next(){ st.cur = (st.cur + 1) % SIDES[st.s].songs.length; st.playing = true; withYT(cue); }
   function prev(){ st.cur = (st.cur - 1 + SIDES[st.s].songs.length) % SIDES[st.s].songs.length; st.playing = true; withYT(cue); }
-  function goSide(d){ st.s = (st.s + d + SIDES.length) % SIDES.length; st.cur = 0; st.playing = true; renderSide(); withYT(cue); }
+  function goSide(d){ st.s = sib(st.s, d); st.cur = 0; st.playing = true; renderSide(); withYT(cue); }
 
   $('playBtn').onclick = function(e){ e.stopPropagation(); start(); };
   opener.onclick = open;
   $('flipBtn').onclick = function(e){
     e.stopPropagation();
-    var i = (st.s+1) % SIDES.length;
+    var i = sib(st.s, 1);
+    if (st.opened) { swapTo(i); return; }
+    dissolve(function(){ st.s = i; st.cur = 0; render(); });
+  };
+  $('otherLp').onclick = function(){
+    var i = nextLp(st.s);
+    if (i === st.s) return;
     if (st.opened) { swapTo(i); return; }
     dissolve(function(){ st.s = i; st.cur = 0; render(); });
   };
