@@ -96,6 +96,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zebrabeta.kr/bside/bbc-philharmonic-bomsori-kim-seoul/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/nea-jazz-masters-2027/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/mmca-deoksugung-strangers-in-paris/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/guggenheim-abu-dhabi-opening-frank-gehry/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/michael-caine-dies-at-93/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://zebrabeta.kr/bside/claude-monet-centenary-orangerie-peindre-le-temps/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
