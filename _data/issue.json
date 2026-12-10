@@ -586,5 +586,19 @@
     "expires": "2026-12-31T23:59:59+09:00",
     "layout": "lay-night",
     "bg": "#1c1b18"
+  },
+  {
+    "slug": "vol48",
+    "kind": "music",
+    "series": "지브라 베타 Vol.48",
+    "title": "겨울",
+    "romaji": "",
+    "artist": "Cosmic Boy (Feat. 선우정아, 유라)",
+    "path": "issue/vol48/",
+    "cover": "issue/vol48/vol48.jpg",
+    "published": "2026-12-10",
+    "expires": "2026-12-13T23:59:59+09:00",
+    "layout": "lay-a",
+    "bg": "#C5CED3"
   }
 ]
