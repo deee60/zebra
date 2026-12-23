@@ -96,6 +96,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zebrabeta.kr/bside/hyukoh-33-tour/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/pitchfork-best-albums-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/jung-taechun-park-eunok-gangneung-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/keith-haring-for-maria-june-1985/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zebrabeta.kr/bside/oscars-2027-shortlists-possible-love/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://zebrabeta.kr/bside/don-mclean-american-pie-dies/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
