@@ -263,14 +263,16 @@ if (/KAKAOTALK/i.test(navigator.userAgent)) {
 html,body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; -webkit-touch-callout:none; }
 a,button,iframe,input,textarea{ -webkit-user-select:auto; user-select:auto; }
 
-  /* 크레딧 정렬 — 이름 줄을 한 세로선에 맞추고, 줄이 넘어갈 때 가운뎃점이 끝에 남지 않게 */
-  .note .credit{ display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:1.1em; row-gap:.2em; }
-  .note .credit::before{ grid-column:1 / -1; }
-  .note .credit .cr-line{ display:contents; }
-  .note .credit .cr-sep{ display:none; }
-  .note .credit .cr-names{ margin-left:-1.2em; clip-path:inset(0 0 0 1.2em); }
-  .note .credit .cr-name{ display:inline-block; position:relative; padding-left:1.2em; }
-  .note .credit .cr-name::before{ content:"·"; position:absolute; left:.45em; }
+  /* 크레딧 정렬(폰만) — 이름 줄을 한 세로선에 맞추고, 줄이 넘어갈 때 가운뎃점이 끝에 남지 않게 */
+  @media (max-width:599px){
+    .note .credit{ display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:1.1em; row-gap:.2em; }
+    .note .credit::before{ grid-column:1 / -1; }
+    .note .credit .cr-line{ display:contents; }
+    .note .credit .cr-sep{ display:none; }
+    .note .credit .cr-names{ margin-left:-1.2em; clip-path:inset(0 0 0 1.2em); }
+    .note .credit .cr-name{ display:inline-block; position:relative; padding-left:1.2em; }
+    .note .credit .cr-name::before{ content:"·"; position:absolute; left:.45em; }
+  }
 </style>
 </head>
 <body>
