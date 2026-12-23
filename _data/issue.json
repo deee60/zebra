@@ -600,5 +600,19 @@
     "expires": "2026-12-13T23:59:59+09:00",
     "layout": "lay-a",
     "bg": "#C5CED3"
+  },
+  {
+    "slug": "vol49",
+    "kind": "music",
+    "series": "지브라 베타 Vol.49",
+    "title": "The Outside",
+    "romaji": "",
+    "artist": "Phoebe Bridgers",
+    "path": "issue/vol49/",
+    "cover": "issue/vol49/vol49.jpg",
+    "published": "2026-12-23",
+    "expires": "2026-12-26T23:59:59+09:00",
+    "layout": "lay-c",
+    "bg": "#D0D5DC"
   }
 ]
