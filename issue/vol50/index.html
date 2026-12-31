@@ -274,6 +274,27 @@ a,button,iframe,input,textarea{ -webkit-user-select:auto; user-select:auto; }
     .note .credit .cr-name::before{ content:"·"; position:absolute; left:.45em; }
   }
 </style>
+<link rel="canonical" href="https://zebrabeta.kr/issue/vol50/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Por una Cabeza — Leopoldo Federico", "inLanguage": "ko", "url": "https://zebrabeta.kr/issue/vol50/", "author": {"@type": "Organization", "name": "지브라 베타", "url": "https://zebrabeta.kr/"}, "publisher": {"@type": "Organization", "name": "지브라 베타", "url": "https://zebrabeta.kr/"}, "about": {"@type": "MusicRecording", "name": "Por una Cabeza", "byArtist": {"@type": "MusicGroup", "name": "Leopoldo Federico"}, "inAlbum": {"@type": "MusicAlbum", "name": "De Antología", "datePublished": "2000"}}, "description": "〈Por una Cabeza〉는 영화 《여인의 향기》(1992)의 탱고 장면으로 잘 알려진 곡입니다. 앞을 보지 못하는 퇴역 장교 역의 알 파치노가 처음 만난 여인과 이 곡에 맞춰 탱고를 추는 장면은 영화를 대표하는 순간이 되었고, 그는 이 영화로 아카데미 남우주연상을 수상합니다.", "datePublished": "2026-12-31T00:00:00+09:00", "articleSection": "지브라 베타 Vol.50", "image": "https://zebrabeta.kr/issue/vol50/vol50.jpg"}</script>
+<style id="zshare-css">
+  .zshare-wrap{margin:16px 0 0;text-align:center;line-height:0}
+  .zshare{position:relative;display:inline-flex;padding:12px;margin:-12px;color:var(--faint,#a9a297);-webkit-tap-highlight-color:transparent}
+  .zshare-done{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;line-height:1;white-space:nowrap;color:var(--faint,#a9a297)}
+</style>
+<script>
+  /* 지면 공유: 폰은 공유 창, PC는 주소 복사 */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('.zshare'); if (!a) return;
+    ev.preventDefault();
+    var c = document.querySelector('link[rel="canonical"]');
+    var url = c ? c.href : location.origin + location.pathname;
+    var done = a.querySelector('.zshare-done');
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+    var say = function (t) { done.textContent = t; setTimeout(function () { done.textContent = ''; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say('복사됨'); }, function () { say(url); });
+    else say(url);
+  });
+</script>
 </head>
 <body>
 
@@ -286,6 +307,7 @@ a,button,iframe,input,textarea{ -webkit-user-select:auto; user-select:auto; }
       <h1>Por una Cabeza</h1>
       <p class="romaji"></p>
       <p class="artist">Leopoldo Federico</p>
+      <p class="zshare-wrap"><a class="zshare" href="#" aria-label="이 지면 공유하기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8.5h14V11"/></svg><span class="zshare-done" aria-live="polite"></span></a></p>
     </div>
 
     <figure class="plate">

@@ -614,5 +614,19 @@
     "expires": "2026-12-26T23:59:59+09:00",
     "layout": "lay-c",
     "bg": "#D0D5DC"
+  },
+  {
+    "slug": "vol50",
+    "kind": "music",
+    "series": "지브라 베타 Vol.50",
+    "title": "Por una Cabeza",
+    "romaji": "",
+    "artist": "Leopoldo Federico",
+    "path": "issue/vol50/",
+    "cover": "issue/vol50/vol50.jpg",
+    "published": "2026-12-31",
+    "expires": "2027-01-03T23:59:59+09:00",
+    "layout": "lay-b",
+    "bg": "#C8C9D0"
   }
 ]
